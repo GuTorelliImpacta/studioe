@@ -5,7 +5,8 @@ import { pt, t } from "@/content/pt-BR";
 import { msg, waLink } from "@/content/whatsapp";
 import { formatDayMonth, formatTime, relativeDayWord, toLocalDate, weekdayLong } from "@/lib/domain/format";
 import { downloadIcs } from "@/lib/ics";
-import { Button, buttonClass, LinkButton } from "@/components/ui/Button";
+import { Button, LinkButton } from "@/components/ui/Button";
+import { buttonClass } from "@/components/ui/buttonClass";
 import type { ShopConfig, UpcomingBooking } from "@/lib/rpc/schemas";
 
 export function NextBookingCard({

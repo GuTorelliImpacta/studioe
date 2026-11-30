@@ -19,6 +19,8 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // a imagem OG lê o logo do disco na função serverless
+  outputFileTracingIncludes: { "/[slug]/opengraph-image": ["./public/brand/logo-estudio-e.png"] },
   images: {
     remotePatterns: supabaseHost
       ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }]

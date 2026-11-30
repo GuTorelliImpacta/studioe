@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { CalendarDays, Home, LogOut, Megaphone, Users } from "lucide-react";
+import { CalendarDays, Home, LogOut, Megaphone, Shield, Users } from "lucide-react";
 import { pt } from "@/content/pt-BR";
 import { getBrowserClient } from "@/lib/supabase/browser";
 import { Logo } from "@/components/ui/Logo";
@@ -47,6 +47,13 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
             </Link>
           ))}
         </nav>
+        <Link
+          href={`${base}/seguranca`}
+          aria-current={isActive(`${base}/seguranca`) ? "page" : undefined}
+          className={`mx-3 flex h-12 items-center gap-3 rounded-xl px-3 font-medium ${isActive(`${base}/seguranca`) ? "bg-surface-2 text-text" : "text-muted hover:bg-surface-2 hover:text-text"}`}
+        >
+          <Shield className="size-5" aria-hidden="true" /> Segurança
+        </Link>
         <button type="button" onClick={() => void logout()} className="m-3 flex h-12 items-center gap-3 rounded-xl px-3 text-muted hover:bg-surface-2 hover:text-text">
           <LogOut className="size-5" aria-hidden="true" /> {pt.panel.logout}
         </button>
@@ -60,9 +67,14 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
               <Logo size={36} />
               <span className="font-display text-[18px] font-bold">{config.shop.name}</span>
             </div>
+            <div className="flex items-center">
+            <Link href={`${base}/seguranca`} aria-label="Segurança" className="flex size-12 items-center justify-center rounded-full text-muted hover:bg-surface-2">
+              <Shield className="size-5" />
+            </Link>
             <button type="button" onClick={() => void logout()} aria-label={pt.panel.logout} className="flex size-12 items-center justify-center rounded-full text-muted hover:bg-surface-2">
               <LogOut className="size-5" />
             </button>
+            </div>
           </div>
         </header>
         <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-2 md:px-8 md:pb-10 md:pt-8">{children}</main>

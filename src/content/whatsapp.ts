@@ -22,6 +22,12 @@ export const msg = {
     `Fala, ${p.nome}! Passando pra lembrar do seu horário ${p.dia} às ${p.hora} com o ${p.barbeiro} aqui no Estudio É 💈 Se precisar desmarcar: ${p.link}`,
   shopCancelled: (p: { nome: string; diaSemana: string; hora: string; link: string }) =>
     `Fala, ${p.nome}! Precisamos desmarcar seu horário de ${p.diaSemana} às ${p.hora}, foi mal pelo imprevisto. Escolhe outro horário aqui: ${p.link}`,
+  /** Barbearia → cliente: código para criar a senha (encaixe ou senha liberada) */
+  activationCode: (p: { nome: string; codigo: string; link: string; dias: number }) =>
+    `Fala, ${p.nome}! Seu código pra criar a senha do agendamento do Estudio É é ${p.codigo} (vale ${p.dias} dias). É só entrar em ${p.link}, digitar seu WhatsApp e esse código. Não passe esse código pra ninguém.`,
+  /** Cliente → barbearia: pedir o código */
+  needCode: (p: { telefone: string }) =>
+    `Oi! Meu WhatsApp é ${p.telefone}. Preciso do código pra criar minha senha do agendamento do Estudio É.`,
   lapsed: (p: { nome: string; link: string }) =>
     `Fala, ${p.nome}! Faz um tempinho que você não aparece aqui no Estudio É. Bora dar aquele trato no visual? Agenda aqui rapidinho: ${p.link}`,
 };

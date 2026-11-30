@@ -132,11 +132,33 @@ describe("concorrência", () => {
 });
 
 describe("tempo real", () => {
+  it("visitante não consegue mandar mensagem falsa no canal de horários", async () => {
+    const attacker = fresh();
+    const victim = fresh();
+    await attacker.realtime.setAuth();
+    await victim.realtime.setAuth();
+    let fake = false;
+    const ready = (c: SupabaseClient, onMsg?: () => void) =>
+      new Promise<ReturnType<SupabaseClient["channel"]>>((resolve) => {
+        const ch = c.channel(`slots:${shop.id}`, { config: { private: true, broadcast: { self: false } } });
+        if (onMsg) ch.on("broadcast", { event: "slots_changed" }, onMsg);
+        ch.subscribe((s) => s === "SUBSCRIBED" && resolve(ch));
+      });
+    await ready(victim, () => (fake = true));
+    const ch = await ready(attacker);
+    await ch.send({ type: "broadcast", event: "slots_changed", payload: { barber_id: "x", date: "2000-01-01" } });
+    await new Promise((r) => setTimeout(r, 3000));
+    expect(fake).toBe(false);
+    await attacker.removeAllChannels();
+    await victim.removeAllChannels();
+  }, 30000);
+
   it("agendar dispara slots_changed no canal público", async () => {
     const listener = fresh();
+    await listener.realtime.setAuth();
     const got = new Promise<unknown>((resolve) => {
       listener
-        .channel(`slots:${shop.id}`)
+        .channel(`slots:${shop.id}`, { config: { private: true } })
         .on("broadcast", { event: "slots_changed" }, ({ payload }) => resolve(payload))
         .subscribe(async (s) => {
           if (s === "SUBSCRIBED") {

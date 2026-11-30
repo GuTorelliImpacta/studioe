@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { PhoneInput } from "@/components/ui/PhoneInput";
 import { useToast } from "@/components/ui/Toast";
 import { usePanel } from "./PanelContext";
+import { ActivationCode } from "./ActivationCode";
 
 type Cell = { barberId: string; date: string; hour: string };
 
@@ -20,7 +21,8 @@ export function FreeSlotSheet({ cell, onClose, onChanged }: { cell: Cell | null;
   const { slug, config } = usePanel();
   const toast = useToast();
   const supabase = getBrowserClient();
-  const [mode, setMode] = useState<"menu" | "fit" | "block">("menu");
+  const [mode, setMode] = useState<"menu" | "fit" | "block" | "done">("menu");
+  const [created, setCreated] = useState<{ name: string; phone: string; code: string } | null>(null);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<ClientRow[]>([]);
   const [picked, setPicked] = useState<ClientRow | null>(null);
@@ -32,6 +34,7 @@ export function FreeSlotSheet({ cell, onClose, onChanged }: { cell: Cell | null;
 
   useEffect(() => {
     setMode("menu");
+    setCreated(null);
     setQuery("");
     setResults([]);
     setPicked(null);
@@ -70,10 +73,13 @@ export function FreeSlotSheet({ cell, onClose, onChanged }: { cell: Cell | null;
     }
     setBusy(true);
     try {
-      await adminCreateAppointment(supabase, { slug, phone: p, name: n.trim(), service, barberId: cell!.barberId, slotStart });
-      toast(`Encaixado: ${n} às ${cell!.hour}`, "success");
+      const r = await adminCreateAppointment(supabase, { slug, phone: p, name: n.trim(), service, barberId: cell!.barberId, slotStart });
+      toast(`Encaixado: ${r.client_name} às ${cell!.hour}`, "success");
       await onChanged();
-      onClose();
+      if (r.activation_code) {
+        setCreated({ name: r.client_name, phone: r.client_phone, code: r.activation_code });
+        setMode("done");
+      } else onClose();
     } catch (e) {
       toast(errorText(e), "error");
     } finally {
@@ -169,6 +175,14 @@ export function FreeSlotSheet({ cell, onClose, onChanged }: { cell: Cell | null;
             </div>
           </fieldset>
           <Button full loading={busy} onClick={() => void fit()}>Encaixar</Button>
+        </div>
+      )}
+
+      {mode === "done" && created && (
+        <div className="flex flex-col gap-3">
+          <p>Cliente novo cadastrado. Para ele ver e desmarcar os horários pelo celular, mande o código:</p>
+          <ActivationCode name={created.name} phone={created.phone} code={created.code} days={30} />
+          <Button variant="secondary" full onClick={onClose}>Fechar</Button>
         </div>
       )}
 

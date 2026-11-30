@@ -102,7 +102,7 @@ O Claude aplicou, nesta ordem, os arquivos de `supabase/migrations/` (1 a 11), r
 
 ## E — Auth 🧑 (IMPORTANTE: faltam 2 itens)
 
-### E1. Ligar o login anônimo ⚠️ obrigatório
+### E1. Ligar o login anônimo ✅ feito (30/11)
 Sem isso o cliente **não consegue agendar** (aparece "O agendamento está temporariamente indisponível").
 1. Supabase → projeto `estudio-e-prod` → **Authentication → Sign In / Providers**.
 2. Ative **"Allow anonymous sign-ins"** → Save.
@@ -117,14 +117,15 @@ No dia do lançamento muitos clientes podem estar no mesmo IP da operadora.
 2. Site URL: `https://estudio-e-agenda.vercel.app` (troque pelo domínio próprio quando tiver).
 3. Redirect URLs: o mesmo domínio e `http://localhost:3000`.
 
-### E4. Usuário do painel ✅ já criado — troque a senha
+### E4. Usuário do painel ✅ já criado — troque a senha e ative as duas etapas
 O usuário `gutorelliviscondi@gmail.com` foi criado já confirmado e vinculado em `shop_members`, com uma **senha provisória** que o Claude te passou no chat.
-1. Para trocar: **Authentication → Users** → clique no usuário → **Reset password** (manda e-mail) — ou peça ao Claude para gerar outra.
-2. Use 12+ caracteres.
-3. Se um dia precisar recriar: Add user → Create new user → e-mail + senha + **Auto Confirm User**. Depois peça ao Claude: *"vincule o usuário gutorelliviscondi@gmail.com à barbearia estudio-e"* (ele roda o insert de `shop_members` do `seed.sql`).
+1. Entre no painel → **Segurança** (ícone de escudo) → **Trocar senha** (12+ caracteres).
+2. Na mesma tela → **Ativar com app autenticador** → leia o QR code no Google Authenticator (ou Authy, 1Password…) → digite o código. A partir daí, entrar no painel pede senha **e** o código do celular. ⚠️ Guarde a chave mostrada abaixo do QR num lugar seguro: se perder o celular, é com ela que você recupera.
+3. **Novo membro da equipe:** só e-mails autorizados conseguem ter conta (proteção contra cadastro de estranhos). Peça ao Claude: *"autorize o e-mail X na equipe da estudio-e"* — ele adiciona em `private.staff_allowlist`, cria o usuário e o vínculo em `shop_members`.
+4. Perdeu o celular do 2º fator: Supabase → **Authentication → Users** → usuário → remover o fator MFA; entre de novo e reative.
 
-### E5. (Opcional) desligar cadastro aberto por e-mail
-Quem se cadastrar sozinho não acessa nada (não está em `shop_members`), mas dá pra desligar em **Authentication → Sign In / Providers → Email → "Allow new users to sign up"**. ⚠️ Confira depois que o login anônimo continua funcionando.
+### E5. Cadastro aberto por e-mail ✅ já bloqueado pelo banco
+Um gatilho no banco recusa qualquer conta de e-mail fora da lista da equipe. Não precisa mexer no dashboard (desligar o signup lá pode afetar o login anônimo).
 
 ---
 
@@ -141,7 +142,8 @@ Quem se cadastrar sozinho não acessa nada (não está em `shop_members`), mas d
 ## G — Vercel ✅ (já feito)
 
 - Projeto `estudio-e-agenda` ligado ao repositório `GuTorelliImpacta/studioe`, framework Next.js, região de funções **gru1** (`vercel.json`).
-- **Deployment Protection desligada**: qualquer pessoa abre o link sem login da Vercel.
+- **Produção pública**: qualquer pessoa abre o link sem login da Vercel.
+- **Previews protegidos**: deploys de teste (branches, PRs) pedem login da Vercel, porque usam o mesmo banco de produção.
 - Variáveis (Settings → Environment Variables):
 
 | Variável | Valor |
@@ -244,6 +246,10 @@ A página pública lê essas configurações com cache de 60 s.
 
 ---
 
+## Segurança
+
+Ver [`docs/SECURITY.md`](SECURITY.md): o que protegemos, como, testes e pendências.
+
 ## L — Problemas comuns
 
 | Sintoma | Causa provável | Solução |
@@ -256,4 +262,7 @@ A página pública lê essas configurações com cache de 60 s.
 | Site fora do ar / erro 500 e Supabase "Paused" | Projeto Free pausou por inatividade | Supabase → projeto → **Restore project**. Considere o plano Pro. |
 | Erro de CORS/CSP no console do navegador | Domínio fora do Site URL, ou CSP sem o `supabase.co` | Ajuste a parte E3; a CSP é montada a partir de `NEXT_PUBLIC_SUPABASE_URL` em `next.config.ts`. |
 | Login do painel diz "sem acesso" | Usuário não está em `shop_members` | Parte E4, passo 3. |
-| Cliente esqueceu a senha | — | Painel → Agenda ou Clientes → cliente → **Liberar nova senha**. No próximo agendamento ele cria outra. |
+| Cliente esqueceu a senha | — | **Confirme que o pedido veio do WhatsApp do próprio cliente.** Painel → Agenda ou Clientes → cliente → **Liberar nova senha** → **Mandar código no WhatsApp**. Ele digita o código (vale 7 dias) e cria a senha nova. |
+| Cliente de encaixe quer usar o site | Conta sem senha precisa de código | Painel → Clientes → cliente → **Gerar código de ativação** → mandar no WhatsApp. |
+| "Muitas tentativas" para vários clientes ao mesmo tempo | Limite por IP (muita gente no mesmo Wi-Fi) | Espere 1 hora, ou peça ao Claude para conferir `private.rate_limits`. |
+| Painel volta para o login pedindo código | 2º fator ativo e sessão sem ele | Digite o código do app autenticador. |

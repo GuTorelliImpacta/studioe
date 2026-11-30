@@ -31,8 +31,8 @@ export const getAvailableSlots = (sb: Supa, a: { slug: string; barberId: string 
 export const checkPhone = (sb: Supa, slug: string, phone: string) =>
   call(sb, "client_check_phone", { p_slug: slug, p_phone: phone }, s.checkPhoneSchema);
 
-export const registerClient = (sb: Supa, a: { slug: string; phone: string; name: string; pin: string; consent: boolean }) =>
-  call(sb, "client_register", { p_slug: a.slug, p_phone: a.phone, p_name: a.name, p_pin: a.pin, p_consent: a.consent }, s.registerSchema);
+export const registerClient = (sb: Supa, a: { slug: string; phone: string; name: string; pin: string; consent: boolean; code?: string | null }) =>
+  call(sb, "client_register", { p_slug: a.slug, p_phone: a.phone, p_name: a.name, p_pin: a.pin, p_consent: a.consent, p_code: a.code ?? null }, s.registerSchema);
 
 export const loginClient = (sb: Supa, a: { slug: string; phone: string; pin: string }) =>
   call(sb, "client_login", { p_slug: a.slug, p_phone: a.phone, p_pin: a.pin }, s.loginSchema);
@@ -64,7 +64,7 @@ export const adminAgenda = (sb: Supa, a: { slug: string; from: string; to: strin
 const anyJson = { safeParse: (d: unknown) => ({ success: true as const, data: d }) } as unknown as z.ZodType<Record<string, unknown>>;
 
 export const adminCreateAppointment = (sb: Supa, a: { slug: string; phone: string; name: string; service: string; barberId: string; slotStart: string }) =>
-  call(sb, "admin_create_appointment", { p_slug: a.slug, p_phone: a.phone, p_name: a.name, p_service_code: a.service, p_barber_id: a.barberId, p_slot_start: a.slotStart }, anyJson);
+  call(sb, "admin_create_appointment", { p_slug: a.slug, p_phone: a.phone, p_name: a.name, p_service_code: a.service, p_barber_id: a.barberId, p_slot_start: a.slotStart }, s.createAppointmentSchema);
 
 export const adminCancel = (sb: Supa, id: string, reason: string | null) =>
   call(sb, "admin_cancel_appointment", { p_id: id, p_reason: reason }, anyJson);
@@ -86,7 +86,7 @@ export const adminGetClient = (sb: Supa, id: string) => call(sb, "admin_get_clie
 export const adminUpdateClientName = (sb: Supa, id: string, name: string) =>
   call(sb, "admin_update_client_name", { p_client_id: id, p_name: name }, anyJson);
 
-export const adminResetPin = (sb: Supa, id: string) => call(sb, "admin_reset_client_pin", { p_client_id: id }, anyJson);
+export const adminResetPin = (sb: Supa, id: string) => call(sb, "admin_reset_client_pin", { p_client_id: id }, s.resetPinSchema);
 
 export const adminAnonymize = (sb: Supa, id: string) => call(sb, "admin_anonymize_client", { p_client_id: id }, anyJson);
 

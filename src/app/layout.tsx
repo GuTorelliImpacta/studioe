@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Inter, Zilla_Slab } from "next/font/google";
 import { env } from "@/lib/env";
 import { ToastProvider } from "@/components/ui/Toast";
@@ -26,7 +27,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Lê o nonce da CSP: deixa toda página dinâmica, para cada resposta ter um nonce novo
+  await headers();
   return (
     <html lang="pt-BR" className={`${inter.variable} ${zilla.variable}`}>
       <body className="min-h-dvh">

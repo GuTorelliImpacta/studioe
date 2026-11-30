@@ -59,7 +59,23 @@ export const loginSchema = z.discriminatedUnion("status", [
 ]);
 export type LoginResult = z.infer<typeof loginSchema>;
 
-export const registerSchema = z.object({ status: z.literal("ok"), client: z.object({ id: z.string(), name: z.string() }) });
+export const registerSchema = z.discriminatedUnion("status", [
+  z.object({ status: z.literal("ok"), client: z.object({ id: z.string(), name: z.string() }) }),
+  z.object({ status: z.literal("wrong_code"), attempts_left: z.number() }),
+  z.object({ status: z.literal("code_expired") }),
+  z.object({ status: z.literal("code_locked") }),
+  z.object({ status: z.literal("rate_limited") }),
+]);
+export type RegisterResult = z.infer<typeof registerSchema>;
+
+export const resetPinSchema = z.object({ status: z.literal("reset"), code: z.string().regex(/^\d{6}$/), expires_at: z.string() });
+export const createAppointmentSchema = z.object({
+  id: z.string(),
+  client_id: z.string(),
+  client_name: z.string(),
+  client_phone: z.string(),
+  activation_code: z.string().nullable(),
+});
 
 const upcomingSchema = z.object({
   id: z.string(),
@@ -171,6 +187,7 @@ export const clientDetailSchema = z.object({
     next_booking_at: z.string().nullable(),
   }),
   has_pin: z.boolean(),
+  activation_valid_until: z.string().nullable(),
   consent_at: z.string().nullable(),
   created_by: z.string(),
   history: z.array(

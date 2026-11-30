@@ -21,3 +21,13 @@ Registro das escolhas feitas onde a spec não especificava, ou onde foi preciso 
 | 15 | Painel: "Marcar falta" só aparece depois do início; "Desmarcar" e "Enviar lembrete" só antes do início. | Regras da seção 4 refletidas na UI (o banco também valida). |
 | 16 | Sem Playwright e2e no repositório nesta entrega; os fluxos foram verificados no navegador contra produção e por testes SQL + integração. | Prioridade foi colocar o produto no ar com o banco testado. Fica como próximo passo. |
 | 17 | `next lint` substituído por `eslint .` (flat config). | `next lint` está depreciado. |
+| 18 | **Código de ativação de 6 dígitos** para criar senha em conta sem senha (encaixe ou senha liberada). | Antes, quem soubesse o telefone de um cliente de encaixe podia criar a senha e ver/desmarcar os horários dele. |
+| 19 | `client_check_phone`/`client_login` **não devolvem mais o nome**. | Evita descobrir o nome de alguém a partir do telefone. Muda a spec (que pedia o nome pré-preenchido). |
+| 20 | Gatilho em `auth.users` só aceita e-mails da `private.staff_allowlist`. | Bloqueia cadastro de estranhos por e-mail sem desligar o login anônimo. |
+| 21 | **2º fator (TOTP)** para a equipe, exigido pelo banco (AAL2) quando ativado. | Painel expõe telefones e histórico; senha sozinha é pouco. |
+| 22 | Canal `slots:<barbearia>` virou **privado** (todos ouvem, ninguém envia). | Em canal público qualquer um podia mandar `slots_changed` falso para os clientes. |
+| 23 | CSP com **nonce** no middleware; todas as páginas ficaram dinâmicas. | Remove `unsafe-inline` de scripts. Custo: sem HTML estático (já eram quase todas dinâmicas). |
+| 24 | Limites de uso também **por IP** (cabeçalho do gateway do Supabase). | Limite só por sessão era contornável criando sessões novas. Valores folgados por causa de CGNAT. |
+| 25 | Bloqueio do PIN conta bloqueios numa janela de **7 dias** (era 24h). | Mais difícil de ir tentando aos poucos. |
+| 26 | Retenção LGPD: anonimização automática após **24 meses** sem horário; auditoria por 12 meses. | Spec não definia prazo. |
+| 27 | `postcss` forçado para 8.5.34 via `overrides`; `vitest` 5. | Vulnerabilidades do `npm audit` (o `next` 15 fixa uma versão antiga do postcss). |

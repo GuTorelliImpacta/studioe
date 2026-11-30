@@ -26,8 +26,10 @@ begin
 
   insert into auth.users (id, aud, role, is_anonymous) values
     (v_u1, 'authenticated', 'authenticated', true),
-    (v_u2, 'authenticated', 'authenticated', true),
-    (v_admin, 'authenticated', 'authenticated', false);
+    (v_u2, 'authenticated', 'authenticated', true);
+  insert into private.staff_allowlist (email) values ('admin-teste@example.com');
+  insert into auth.users (id, aud, role, email, is_anonymous) values
+    (v_admin, 'authenticated', 'authenticated', 'admin-teste@example.com', false);
   insert into public.shop_members (user_id, barbershop_id) values (v_admin, v_shop.id);
 
   -- T1: domingo vazio

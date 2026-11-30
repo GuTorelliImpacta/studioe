@@ -16,6 +16,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useToast } from "@/components/ui/Toast";
 import { usePanel } from "./PanelContext";
+import { ActivationCode } from "./ActivationCode";
 
 const day = (iso: string | null) => (iso ? formatDayMonth(toLocalDate(new Date(iso))) : "—");
 
@@ -124,6 +125,7 @@ function ClientSheet({ id, onClose, onChanged }: { id: string | null; onClose: (
   const [name, setName] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [newCode, setNewCode] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -140,6 +142,7 @@ function ClientSheet({ id, onClose, onChanged }: { id: string | null; onClose: (
     setD(null);
     setEditing(false);
     setConfirmDelete(false);
+    setNewCode(null);
     void load();
   }, [load]);
 
@@ -172,7 +175,14 @@ function ClientSheet({ id, onClose, onChanged }: { id: string | null; onClose: (
             <p>
               {d.client.visits} visitas · {formatBRLFull(d.client.total_spent_cents)} · {d.client.no_shows} faltas
             </p>
-            <p className="text-[14px]">{d.has_pin ? "Tem senha cadastrada" : "Sem senha (cria no próximo agendamento)"}{d.consent_at ? " · autorizou WhatsApp" : ""}</p>
+            <p className="text-[14px]">
+              {d.has_pin
+                ? "Tem senha cadastrada"
+                : d.activation_valid_until
+                  ? `Sem senha · código de ativação válido até ${day(d.activation_valid_until)}`
+                  : "Sem senha · gere um código para ele criar"}
+              {d.consent_at ? " · autorizou WhatsApp" : ""}
+            </p>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <LinkButton variant="whatsapp" href={waLink(d.client.phone)} target="_blank" rel="noopener noreferrer">WhatsApp</LinkButton>
@@ -190,9 +200,19 @@ function ClientSheet({ id, onClose, onChanged }: { id: string | null; onClose: (
           ) : (
             <Button variant="ghost" full icon={<Pencil className="size-5" aria-hidden="true" />} onClick={() => setEditing(true)}>Editar nome</Button>
           )}
-          <Button variant="ghost" full loading={busy === "pin"} icon={<KeyRound className="size-5" aria-hidden="true" />} onClick={() => void run("pin", () => adminResetPin(supabase, id), "Senha liberada")}>
-            {pt.panel.resetPin}
-          </Button>
+          {newCode ? (
+            <ActivationCode name={d.client.name} phone={d.client.phone} code={newCode} days={7} />
+          ) : (
+            <Button
+              variant="ghost"
+              full
+              loading={busy === "pin"}
+              icon={<KeyRound className="size-5" aria-hidden="true" />}
+              onClick={() => void run("pin", async () => setNewCode((await adminResetPin(supabase, id)).code), "Código gerado")}
+            >
+              {d.has_pin ? pt.panel.resetPin : "Gerar código de ativação"}
+            </Button>
+          )}
 
           <section>
             <h3 className="mb-2 text-[18px]">Histórico</h3>

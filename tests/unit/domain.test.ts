@@ -75,6 +75,12 @@ describe("mensagens de WhatsApp", () => {
   it("desmarcar em cima da hora", () => {
     expect(msg.lateCancel({ nome: "Jota", dia: "hoje", hora: "11:00", barbeiro: "Álvaro" })).toContain("Tenho horário hoje às 11:00 com o Álvaro");
   });
+  it("código de ativação não vaza nada além do necessário", () => {
+    const m = msg.activationCode({ nome: "Zé", codigo: "123456", link: "https://x/estudio-e/meus-horarios", dias: 7 });
+    expect(m).toContain("123456");
+    expect(m).toContain("vale 7 dias");
+    expect(m).toContain("Não passe esse código pra ninguém");
+  });
   it("cliente sumido e esqueci a senha", () => {
     expect(msg.lapsed({ nome: "Zé", link: "L" })).toContain("Agenda aqui rapidinho: L");
     expect(msg.forgotPin({ nome: "Zé", telefone: "(11) 9 1234-5678" })).toContain("Aqui é o Zé ((11) 9 1234-5678)");

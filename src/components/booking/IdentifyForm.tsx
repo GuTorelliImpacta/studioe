@@ -28,6 +28,7 @@ export function IdentifyForm({
   const [needsPin, setNeedsPin] = useState(false);
   const [pin, setPin] = useState("");
   const [pin2, setPin2] = useState("");
+  const [code, setCode] = useState("");
   const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -54,7 +55,6 @@ export function IdentifyForm({
       if (r.status === "existing") setPhase("pin");
       else if (r.status === "needs_pin") {
         setNeedsPin(true);
-        setName(r.name ?? "");
         setPhase("register");
       } else setPhase(mode === "book" ? "register" : "not_found");
     } catch (e) {
@@ -70,11 +70,29 @@ export function IdentifyForm({
     if (pin.length !== 4) return setError(pt.error.trivialPin);
     if (pin !== pin2) return setError(pt.step.pinMismatch);
     if (!consent) return setError(pt.step.consentRequired);
+    if (needsPin && !/^\d{6}$/.test(code)) return setError(pt.step.codeHelp);
     setLoading(true);
     try {
       await ensureSession(supabase);
-      await registerClient(supabase, { slug, phone, name: name.trim(), pin, consent });
-      await finish();
+      const r = await registerClient(supabase, { slug, phone, name: name.trim(), pin, consent, code: needsPin ? code : null });
+      switch (r.status) {
+        case "ok":
+          await finish();
+          return;
+        case "wrong_code":
+          setCode("");
+          setError(t(pt.step.codeWrong, { n: r.attempts_left }));
+          return;
+        case "code_expired":
+          setError(pt.step.codeExpired);
+          return;
+        case "code_locked":
+          setError(pt.step.codeLocked);
+          return;
+        case "rate_limited":
+          setError(pt.error.rateLimited);
+          return;
+      }
     } catch (e) {
       const de = toDomainError(e);
       if (de.code === "phone_exists") {
@@ -108,7 +126,6 @@ export function IdentifyForm({
           return;
         case "needs_pin":
           setNeedsPin(true);
-          setName(r.name ?? "");
           setPhase("register");
           return;
         case "rate_limited":
@@ -197,6 +214,25 @@ export function IdentifyForm({
       }}
     >
       {needsPin && <p className="text-[19px] font-semibold">{pt.step.welcomeBack}</p>}
+      {needsPin && (
+        <div className="flex flex-col gap-2 rounded-[var(--radius)] border border-border-strong bg-surface p-4">
+          <label htmlFor="activation-code" className="text-[16px] font-medium">{pt.step.codeLabel}</label>
+          <input
+            id="activation-code"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            pattern="[0-9]*"
+            maxLength={6}
+            value={code}
+            onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+            className="h-14 w-full rounded-[var(--radius)] border border-border-strong bg-bg px-4 text-center text-[24px] font-semibold tracking-[0.4em] outline-none focus:border-text"
+          />
+          <p className="text-[15px] text-muted">{pt.step.codeHelp}</p>
+          <LinkButton variant="whatsapp" size="md" href={waLink(shopWhatsapp, msg.needCode({ telefone: maskPhone(phone) }))} target="_blank" rel="noopener noreferrer">
+            {pt.step.askCode}
+          </LinkButton>
+        </div>
+      )}
       <p className="text-muted">
         WhatsApp: <span className="text-text">{maskPhone(phone)}</span>{" "}
         <button type="button" className="ml-1 underline underline-offset-4" onClick={() => setPhase("phone")}>trocar</button>
@@ -224,7 +260,7 @@ export function IdentifyForm({
       </label>
       {error && <p role="alert" className="text-[15px] text-danger">{error}</p>}
       <StickyFooter>
-        <Button type="submit" full loading={loading} disabled={!name.trim() || pin.length !== 4 || pin2.length !== 4 || !consent}>
+        <Button type="submit" full loading={loading} disabled={!name.trim() || pin.length !== 4 || pin2.length !== 4 || !consent || (needsPin && code.length !== 6)}>
           {pt.step.next}
         </Button>
       </StickyFooter>

@@ -114,7 +114,7 @@ export type Database = {
       client_check_phone: { Args: { p_phone: string; p_slug: string }; Returns: Json };
       client_login: { Args: { p_phone: string; p_pin: string; p_slug: string }; Returns: Json };
       client_logout: { Args: never; Returns: undefined };
-      client_register: { Args: { p_consent: boolean; p_name: string; p_phone: string; p_pin: string; p_slug: string }; Returns: Json };
+      client_register: { Args: { p_code?: string | null; p_consent: boolean; p_name: string; p_phone: string; p_pin: string; p_slug: string }; Returns: Json };
       get_available_days: {
         Args: { p_barber_id: string | null; p_from: string; p_service_code: string; p_slug: string; p_to: string };
         Returns: { day: string; has_slots: boolean }[];

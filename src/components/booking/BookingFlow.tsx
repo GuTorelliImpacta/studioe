@@ -374,8 +374,10 @@ function DayTimeStep({
         void loadDays();
       }, 250);
     };
+    // Canal privado: qualquer visitante ouve, só o banco consegue enviar
+    void supabase.realtime.setAuth();
     const channel = supabase
-      .channel(`slots:${shop.id}`)
+      .channel(`slots:${shop.id}`, { config: { private: true } })
       .on("broadcast", { event: "slots_changed" }, ({ payload }) => {
         const p = payload as { barber_id?: string; date?: string };
         if (barberId && p.barber_id && p.barber_id !== barberId) return;

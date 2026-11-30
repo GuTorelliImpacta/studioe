@@ -28,7 +28,11 @@ export default async function PrivacidadePage({ params }: { params: Promise<{ sl
         </section>
         <section className="flex flex-col gap-2">
           <h2 className="text-[22px]">Por quanto tempo</h2>
-          <p className="text-muted">Enquanto você for cliente. Este celular fica lembrado por até 180 dias sem uso; depois disso pedimos seu WhatsApp e senha de novo.</p>
+          <p className="text-muted">Enquanto você for cliente. Se ficar 2 anos sem marcar horário, apagamos seu nome e telefone automaticamente. Este celular fica lembrado por até 180 dias sem uso; depois disso pedimos seu WhatsApp e senha de novo.</p>
+        </section>
+        <section className="flex flex-col gap-2">
+          <h2 className="text-[22px]">Como protegemos</h2>
+          <p className="text-muted">Os dados ficam num banco em São Paulo, com acesso só pela barbearia (com senha e verificação em duas etapas). Sua senha é guardada embaralhada (ninguém consegue ler). A conexão é sempre criptografada (HTTPS). Quem erra a senha várias vezes é bloqueado por um tempo.</p>
         </section>
         <section className="flex flex-col gap-3">
           <h2 className="text-[22px]">Como pedir a exclusão</h2>

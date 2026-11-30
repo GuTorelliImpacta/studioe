@@ -13,6 +13,7 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { usePanel } from "./PanelContext";
+import { ActivationCode } from "./ActivationCode";
 
 export function AppointmentSheet({ item, onClose, onChanged }: { item: AgendaItem | null; onClose: () => void; onChanged: () => Promise<void> | void }) {
   const { slug, config } = usePanel();
@@ -23,11 +24,13 @@ export function AppointmentSheet({ item, onClose, onChanged }: { item: AgendaIte
   const [reason, setReason] = useState("");
   const [cancelledMsg, setCancelledMsg] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [newCode, setNewCode] = useState<string | null>(null);
 
   useEffect(() => {
     setCancelMode(false);
     setReason("");
     setConfirmReset(false);
+    setNewCode(null);
   }, [item?.id]);
 
   const open = !!item || !!cancelledMsg;
@@ -176,18 +179,20 @@ export function AppointmentSheet({ item, onClose, onChanged }: { item: AgendaIte
           </div>
         )}
 
-        {!confirmReset ? (
+        {newCode ? (
+          <ActivationCode name={c.name} phone={c.phone} code={newCode} days={7} />
+        ) : !confirmReset ? (
           <Button variant="ghost" full icon={<KeyRound className="size-5" aria-hidden="true" />} onClick={() => setConfirmReset(true)}>
             {pt.panel.resetPin}
           </Button>
         ) : (
           <div className="flex flex-col gap-2 rounded-[var(--radius)] border border-border p-3">
-            <p className="text-[15px]">O cliente vai criar uma senha nova no próximo agendamento. Os celulares lembrados dele saem da conta.</p>
+            <p className="text-[15px]">Gera um código para o cliente criar uma senha nova. Os celulares lembrados dele saem da conta. Só faça isso se o pedido veio do WhatsApp do próprio cliente.</p>
             <Button
               variant="secondary"
               full
               loading={busy === "reset"}
-              onClick={() => void run("reset", () => adminResetPin(supabase, c.id), "Senha liberada").then(() => setConfirmReset(false))}
+              onClick={() => void run("reset", async () => setNewCode((await adminResetPin(supabase, c.id)).code), "Senha liberada").then(() => setConfirmReset(false))}
             >
               Liberar
             </Button>

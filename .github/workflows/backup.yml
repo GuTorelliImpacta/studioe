@@ -1,0 +1,27 @@
+name: Backup diário do banco (Supabase Free)
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Dump do schema e dos dados
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          stamp=$(date -u +%Y%m%d-%H%M)
+          mkdir -p backup
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f "backup/schema-$stamp.sql"
+          supabase db dump --db-url "$SUPABASE_DB_URL" --data-only -f "backup/data-$stamp.sql"
+          supabase db dump --db-url "$SUPABASE_DB_URL" --role-only -f "backup/roles-$stamp.sql"
+          ls -la backup
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup-${{ github.run_id }}
+          path: backup/
+          retention-days: 30

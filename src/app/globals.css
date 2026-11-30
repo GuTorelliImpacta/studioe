@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root {
+  /* superfícies */
+  --bg: #0e0e0e;
+  --surface: #171717;
+  --surface-2: #202020;
+  --border: #2c2c2c;
+  --border-strong: #3d3d3d;
+  /* texto */
+  --text: #f5f1e8;
+  --text-muted: #b5afa4;
+  /* marca (poste de barbeiro) */
+  --pole-red: #c62828;
+  --pole-blue: #1f3c73;
+  --pole-blue-light: #5a82ce; /* ajustado de #4C74C0 para passar AA (5.0:1) sobre --bg */
+  /* ação primária */
+  --primary: #f5f1e8;
+  --primary-fg: #0e0e0e;
+  /* semânticas */
+  --success: #3dbe7a;
+  --danger: #f2555a;
+  --warning: #f2a33a;
+  --whatsapp: #25d366;
+  /* barbeiros */
+  --barber-1: #5a82ce;
+  --barber-2: #d9534f;
+  --radius: 14px;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-pole-red: var(--pole-red);
+  --color-pole-blue: var(--pole-blue);
+  --color-pole-blue-light: var(--pole-blue-light);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-whatsapp: var(--whatsapp);
+  --color-barber-1: var(--barber-1);
+  --color-barber-2: var(--barber-2);
+  --radius-card: var(--radius);
+  --font-display: var(--font-zilla), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pole-blue-light);
+  outline-offset: 2px;
+}
+
+/* Faixa do poste de barbeiro: só no topo do header e na tela de sucesso */
+.pole-stripe {
+  height: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--pole-red) 0 10px,
+    var(--text) 10px 20px,
+    var(--pole-blue) 20px 30px,
+    var(--text) 30px 40px
+  );
+}
+
+.hatched {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.06) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-in {
+  animation: fade-in 180ms ease-out both;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+.animate-sheet {
+  animation: sheet-up 200ms ease-out both;
+}
+
+@keyframes flash {
+  0% { box-shadow: 0 0 0 0 rgba(245, 241, 232, 0.6); }
+  100% { box-shadow: 0 0 0 10px rgba(245, 241, 232, 0); }
+}
+.animate-flash {
+  animation: flash 900ms ease-out 1;
+}
+
+@keyframes draw-check {
+  to { stroke-dashoffset: 0; }
+}
+.check-path {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: draw-check 500ms ease-out 100ms forwards;
+}
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop {
+  animation: pop 300ms ease-out both;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  animation: shimmer 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .check-path {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

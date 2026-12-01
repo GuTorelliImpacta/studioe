@@ -26,7 +26,7 @@ export function PhoneInput({
         onChange={(e) => onChange(e.target.value.replace(/\D/g, "").slice(0, 13))}
         aria-invalid={!!error || undefined}
         aria-describedby={`${id}-help`}
-        className={`h-14 w-full rounded-[var(--radius)] border bg-surface px-4 text-[20px] tracking-wide outline-none transition-colors placeholder:text-[#77716a] focus:border-text ${error ? "border-danger" : "border-border-strong"}`}
+        className={`h-14 w-full rounded-[var(--radius)] border bg-surface px-4 text-[20px] tracking-wide outline-none transition-colors placeholder:text-[#8f92c4] focus:border-text ${error ? "border-danger" : "border-border-strong"}`}
       />
       <p id={`${id}-help`} className={`text-[15px] ${error ? "text-danger" : "text-muted"}`} aria-live="polite">
         {error || help}

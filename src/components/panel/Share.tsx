@@ -17,7 +17,7 @@ export function Share() {
     const l = `${window.location.origin}/${slug}`;
     setLink(l);
     void import("qrcode").then(async (QR) => {
-      setQr(await QR.toDataURL(l, { width: 480, margin: 1, color: { dark: "#0E0E0E", light: "#FFFFFF" } }));
+      setQr(await QR.toDataURL(l, { width: 480, margin: 1, color: { dark: "#04045C", light: "#FFFFFF" } }));
     });
   }, [slug]);
 
@@ -52,39 +52,34 @@ export function Share() {
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#0E0E0E";
+    ctx.fillStyle = "#04045C";
     ctx.fillRect(0, 0, W, H);
-    // faixa do poste
-    for (let x = -H; x < W + H; x += 160) {
-      [["#C62828", 0], ["#F5F1E8", 40], ["#1F3C73", 80], ["#F5F1E8", 120]].forEach(([c, o]) => {
-        ctx.fillStyle = c as string;
-        ctx.beginPath();
-        const x0 = x + (o as number);
-        ctx.moveTo(x0, 0);
-        ctx.lineTo(x0 + 40, 0);
-        ctx.lineTo(x0 + 40 - 40, 40);
-        ctx.lineTo(x0 - 40, 40);
-        ctx.fill();
-      });
-    }
+    // filete prateado no topo
+    const rule = ctx.createLinearGradient(0, 0, W, 0);
+    rule.addColorStop(0, "rgba(200,202,223,0)");
+    rule.addColorStop(0.25, "#C8CADF");
+    rule.addColorStop(0.75, "#C8CADF");
+    rule.addColorStop(1, "rgba(200,202,223,0)");
+    ctx.fillStyle = rule;
+    ctx.fillRect(0, 60, W, 4);
     const logo = new Image();
     logo.src = "/brand/logo-estudio-e.png";
     await logo.decode();
     ctx.drawImage(logo, (W - 520) / 2, 170, 520, 520);
-    ctx.fillStyle = "#F5F1E8";
+    ctx.fillStyle = "#F4F5FB";
     ctx.textAlign = "center";
     ctx.font = "700 120px Georgia, serif";
     ctx.fillText(config.shop.name, W / 2, 860);
     ctx.font = "500 78px system-ui, sans-serif";
     wrap(ctx, pt.launch.qr, W / 2, 1010, W - 260, 96);
-    const qrUrl = await QR.toDataURL(link, { width: 1000, margin: 2, color: { dark: "#0E0E0E", light: "#FFFFFF" } });
+    const qrUrl = await QR.toDataURL(link, { width: 1000, margin: 2, color: { dark: "#04045C", light: "#FFFFFF" } });
     const q = new Image();
     q.src = qrUrl;
     await q.decode();
     ctx.fillStyle = "#FFFFFF";
     roundRect(ctx, (W - 1060) / 2, 1240, 1060, 1060, 48);
     ctx.drawImage(q, (W - 1000) / 2, 1270, 1000, 1000);
-    ctx.fillStyle = "#B5AFA4";
+    ctx.fillStyle = "#C3C5E6";
     ctx.font = "500 54px system-ui, sans-serif";
     ctx.fillText(link.replace(/^https?:\/\//, ""), W / 2, 2400);
     const a = document.createElement("a");

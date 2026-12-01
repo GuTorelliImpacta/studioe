@@ -1,4 +1,4 @@
-# Agendamento Estudio É
+# Agendamento Estúdio É
 
 Link de agendamento para clientes + painel da barbearia. Next.js 15 (Vercel, `gru1`) com backend 100% Supabase (Postgres, RLS, RPCs, Auth anônimo, Realtime, pg_cron, Storage).
 
@@ -27,7 +27,7 @@ npm run dev                  # http://localhost:3000/estudio-e
 
 ```
 supabase/migrations   SQL versionado (aplicado via MCP apply_migration)
-supabase/seed.sql     dados da Estudio É (idempotente)
+supabase/seed.sql     dados do Estúdio É (idempotente)
 src/app/[slug]        início, agendar, meus-horarios, privacidade, painel/*
 src/components        ui · booking · panel
 src/lib/rpc           wrappers tipados das RPCs + Zod + mapa de erros

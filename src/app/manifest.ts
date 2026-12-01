@@ -3,13 +3,13 @@ import { env } from "@/lib/env";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Estudio É · Agendamento",
-    short_name: "Estudio É",
-    description: "Agende seu horário no Estudio É em menos de 1 minuto.",
+    name: "Estúdio É · Agendamento",
+    short_name: "Estúdio É",
+    description: "Agende seu horário no Estúdio É em menos de 1 minuto.",
     start_url: `/${env.NEXT_PUBLIC_DEFAULT_SLUG}`,
     display: "standalone",
-    background_color: "#0E0E0E",
-    theme_color: "#0E0E0E",
+    background_color: "#04045C",
+    theme_color: "#04045C",
     lang: "pt-BR",
     icons: [
       { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },

@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Agende seu horário no Estudio É em menos de 1 minuto.",
     start_url: `/${env.NEXT_PUBLIC_DEFAULT_SLUG}`,
     display: "standalone",
-    background_color: "#0E0E0E",
-    theme_color: "#0E0E0E",
+    background_color: "#05053F",
+    theme_color: "#05053F",
     lang: "pt-BR",
     icons: [
       { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },

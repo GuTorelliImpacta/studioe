@@ -4,15 +4,15 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { formatBRLFull, formatDayMonth } from "@/lib/domain/format";
 import type { Metrics } from "@/lib/rpc/schemas";
 
-const INK = "#B5AFA4";
-const GRID = "#2C2C2C";
-const SERIES = "#5A82CE";
+const INK = "#B3B5D6";
+const GRID = "#23236A";
+const SERIES = "#9A9CF5";
 const WEEKDAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 const tooltipStyle = {
-  contentStyle: { background: "#202020", border: "1px solid #3d3d3d", borderRadius: 12, color: "#F5F1E8", fontSize: 14 },
-  labelStyle: { color: "#F5F1E8", fontWeight: 600 },
-  itemStyle: { color: "#F5F1E8" },
+  contentStyle: { background: "#131358", border: "1px solid #34347E", borderRadius: 12, color: "#F4F5FB", fontSize: 14 },
+  labelStyle: { color: "#F4F5FB", fontWeight: 600 },
+  itemStyle: { color: "#F4F5FB" },
   cursor: { fill: "rgba(255,255,255,0.05)" },
 };
 
@@ -96,7 +96,7 @@ export default function Charts({ metrics, showComparison }: { metrics: Metrics; 
                         key={h}
                         title={`${WEEKDAYS[wd]} ${h}h: ${c} agendamento(s)`}
                         className="h-8 rounded text-center tabular-nums"
-                        style={{ background: c === 0 ? "#202020" : `rgba(90,130,206,${0.2 + 0.8 * (c / max)})`, color: c / max > 0.55 ? "#0E0E0E" : "#F5F1E8" }}
+                        style={{ background: c === 0 ? "#131358" : `rgba(154,156,245,${0.2 + 0.8 * (c / max)})`, color: c / max > 0.55 ? "#05053F" : "#F4F5FB" }}
                       >
                         {c || ""}
                       </td>
@@ -128,7 +128,7 @@ export default function Charts({ metrics, showComparison }: { metrics: Metrics; 
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={mix} layout="vertical" margin={{ top: 0, right: 28, left: 0, bottom: 0 }}>
                 <XAxis type="number" hide allowDecimals={false} />
-                <YAxis type="category" dataKey="name" width={150} tick={{ fill: "#F5F1E8", fontSize: 13 }} axisLine={false} tickLine={false} />
+                <YAxis type="category" dataKey="name" width={150} tick={{ fill: "#F4F5FB", fontSize: 13 }} axisLine={false} tickLine={false} />
                 <Tooltip {...tooltipStyle} formatter={(v) => [String(v), "Atendimentos"]} />
                 <Bar dataKey="value" fill={SERIES} radius={[0, 4, 4, 0]} maxBarSize={22} label={{ position: "right", fill: INK, fontSize: 13 }} />
               </BarChart>

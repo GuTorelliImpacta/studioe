@@ -1,30 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  /* superfícies */
-  --bg: #0e0e0e;
-  --surface: #171717;
-  --surface-2: #202020;
-  --border: #2c2c2c;
-  --border-strong: #3d3d3d;
+  /* superfícies — azul-marinho da identidade (@estudioeoficiall) */
+  --bg: #05053f;
+  --surface: #0b0b4c;
+  --surface-2: #131358;
+  --border: #23236a;
+  --border-strong: #34347e;
   /* texto */
-  --text: #f5f1e8;
-  --text-muted: #b5afa4;
-  /* marca (poste de barbeiro) */
-  --pole-red: #c62828;
-  --pole-blue: #1f3c73;
-  --pole-blue-light: #5a82ce; /* ajustado de #4C74C0 para passar AA (5.0:1) sobre --bg */
+  --text: #f4f5fb;
+  --text-muted: #b3b5d6;
+  /* marca */
+  --brand-navy: #04045c; /* fundo do logo */
+  --silver: #c8cadf; /* traço prateado do logo */
+  --pole-red: #ef6b73; /* destaque quente (linha "agora" da agenda) */
+  --pole-blue: #3b3bb3;
+  --pole-blue-light: #9a9cf5; /* 7.7:1 sobre --bg */
   /* ação primária */
-  --primary: #f5f1e8;
-  --primary-fg: #0e0e0e;
+  --primary: #f4f5fb;
+  --primary-fg: #04045c;
   /* semânticas */
   --success: #3dbe7a;
   --danger: #f2555a;
   --warning: #f2a33a;
   --whatsapp: #25d366;
   /* barbeiros */
-  --barber-1: #5a82ce;
-  --barber-2: #d9534f;
+  --barber-1: #9a9cf5;
+  --barber-2: #ef6b73;
   --radius: 14px;
   color-scheme: dark;
 }
@@ -37,6 +39,8 @@
   --color-border-strong: var(--border-strong);
   --color-text: var(--text);
   --color-muted: var(--text-muted);
+  --color-brand-navy: var(--brand-navy);
+  --color-silver: var(--silver);
   --color-pole-red: var(--pole-red);
   --color-pole-blue: var(--pole-blue);
   --color-pole-blue-light: var(--pole-blue-light);
@@ -82,15 +86,15 @@ h3 {
   outline-offset: 2px;
 }
 
-/* Faixa do poste de barbeiro: só no topo do header e na tela de sucesso */
+/* Faixa decorativa (prata/marinho/branco): só no topo do header e na tela de sucesso */
 .pole-stripe {
   height: 4px;
   background: repeating-linear-gradient(
     -45deg,
-    var(--pole-red) 0 10px,
-    var(--text) 10px 20px,
-    var(--pole-blue) 20px 30px,
-    var(--text) 30px 40px
+    var(--silver) 0 10px,
+    var(--brand-navy) 10px 20px,
+    var(--text) 20px 30px,
+    var(--brand-navy) 30px 40px
   );
 }
 
@@ -130,8 +134,8 @@ h3 {
 }
 
 @keyframes flash {
-  0% { box-shadow: 0 0 0 0 rgba(245, 241, 232, 0.6); }
-  100% { box-shadow: 0 0 0 10px rgba(245, 241, 232, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(244, 245, 251, 0.6); }
+  100% { box-shadow: 0 0 0 10px rgba(244, 245, 251, 0); }
 }
 .animate-flash {
   animation: flash 900ms ease-out 1;

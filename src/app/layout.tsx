@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: { default: "Estudio É · Agende seu horário", template: "%s · Estudio É" },
   description: "Corte, barba e sobrancelha na Cachoeirinha. Escolha o barbeiro e o horário em menos de 1 minuto.",
   icons: {
-    icon: [{ url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" }, { url: "/brand/logo-estudio-e.svg", type: "image/svg+xml" }],
+    icon: [{ url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" }],
     apple: "/brand/apple-touch-icon.png",
   },
   appleWebApp: { capable: true, title: "Estudio É", statusBarStyle: "black-translucent" },

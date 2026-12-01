@@ -32,8 +32,8 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-border bg-surface md:flex">
         <PoleStripe />
         <div className="flex items-center gap-3 px-5 py-5">
-          <Logo size={44} />
-          <span className="font-display text-[20px] font-bold">{config.shop.name}</span>
+          <Logo size={56} variant="emblem" />
+          <span className="font-display text-[26px] font-bold leading-tight">{config.shop.name}</span>
         </div>
         <nav className="flex flex-1 flex-col gap-1 px-3" aria-label="Painel">
           {items.map(({ href, label, icon: Icon }) => (
@@ -62,10 +62,10 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
       <div className="min-w-0 flex-1">
         <header className="md:hidden">
           <PoleStripe />
-          <div className="flex items-center justify-between px-4 py-2">
-            <div className="flex items-center gap-2">
-              <Logo size={36} />
-              <span className="font-display text-[18px] font-bold">{config.shop.name}</span>
+          <div className="flex items-center justify-between px-5 py-3">
+            <div className="flex items-center gap-3">
+              <Logo size={52} variant="emblem" priority />
+              <span className="font-display text-[26px] font-bold leading-tight">{config.shop.name}</span>
             </div>
             <div className="flex items-center">
             <Link href={`${base}/seguranca`} aria-label="Segurança" className="flex size-12 items-center justify-center rounded-full text-muted hover:bg-surface-2">
@@ -77,7 +77,7 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-2 md:px-8 md:pb-10 md:pt-8">{children}</main>
+        <main className="mx-auto w-full max-w-5xl px-5 pb-28 pt-2 md:px-8 md:pb-10 md:pt-8">{children}</main>
       </div>
 
       <nav className="pb-safe fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-border bg-surface/95 pt-1 backdrop-blur md:hidden" aria-label="Painel">

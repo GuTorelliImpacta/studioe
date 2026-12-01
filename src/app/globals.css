@@ -81,6 +81,11 @@ h3 {
   letter-spacing: 0;
   /* a Cormorant tem olho de letra pequeno: equaliza com a Inter para manter a legibilidade */
   font-size-adjust: 0.52;
+  /* algarismos alinhados (sem "1" parecendo "ı") */
+  font-variant-numeric: lining-nums;
+}
+.font-display {
+  font-variant-numeric: lining-nums;
 }
 
 :focus-visible {

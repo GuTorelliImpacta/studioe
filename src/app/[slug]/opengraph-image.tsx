@@ -12,7 +12,7 @@ export default async function OgImage() {
   const src = `data:image/png;base64,${logo.toString("base64")}`;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#05053F", color: "#F4F5FB" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#04045C", color: "#F4F5FB" }}>
         <div
           style={{
             height: 3,
@@ -27,7 +27,7 @@ export default async function OgImage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             <div style={{ fontSize: 84, fontWeight: 700, fontFamily: "serif", lineHeight: 1 }}>Estúdio É</div>
             <div style={{ fontSize: 52, lineHeight: 1.1 }}>Agende seu horário</div>
-            <div style={{ fontSize: 30, color: "#B3B5D6" }}>Corte, barba e sobrancelha na Cachoeirinha</div>
+            <div style={{ fontSize: 30, color: "#C3C5E6" }}>Corte, barba e sobrancelha na Cachoeirinha</div>
           </div>
         </div>
       </div>

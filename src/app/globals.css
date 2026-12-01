@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  /* superfícies — azul-marinho da identidade (@estudioeoficiall) */
-  --bg: #05053f;
-  --surface: #0b0b4c;
-  --surface-2: #131358;
-  --border: #23236a;
-  --border-strong: #34347e;
+  /* superfícies — azul do fundo do logo (@estudioeoficiall) */
+  --bg: #04045c;
+  --surface: #0c0c6a;
+  --surface-2: #151578;
+  --border: #2a2a8c;
+  --border-strong: #3c3ca0;
   /* texto */
   --text: #f4f5fb;
-  --text-muted: #b3b5d6;
+  --text-muted: #c3c5e6;
   /* marca */
   --brand-navy: #04045c; /* fundo do logo */
   --silver: #c8cadf; /* traço prateado do logo */
   --pole-red: #ef6b73; /* destaque quente (linha "agora" da agenda) */
   --pole-blue: #3b3bb3;
-  --pole-blue-light: #9a9cf5; /* 7.7:1 sobre --bg */
+  --pole-blue-light: #a9abff; /* 8.5:1 sobre --bg */
   /* ação primária */
   --primary: #f4f5fb;
   --primary-fg: #04045c;

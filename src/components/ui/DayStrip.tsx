@@ -26,7 +26,7 @@ export function DayStrip({ days, selected, onSelect }: { days: DayPill[]; select
             onClick={() => onSelect(d.day)}
             aria-label={`${relativeDayLabel(d.day)} ${dayNumber(d.day)}${d.available ? "" : `, ${pt.step.full}`}`}
             className={`flex h-[84px] w-[68px] shrink-0 snap-start flex-col items-center justify-center rounded-[var(--radius)] border-2 transition-colors duration-150 ${
-              sel ? "border-text bg-text text-primary-fg" : d.available ? "border-border bg-surface hover:border-border-strong" : "border-border bg-transparent text-[#7c7fa8]"
+              sel ? "border-text bg-text text-primary-fg" : d.available ? "border-border bg-surface hover:border-border-strong" : "border-border bg-transparent text-[#8f92c4]"
             }`}
           >
             <span className="text-[14px] font-medium">{relativeDayLabel(d.day)}</span>

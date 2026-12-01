@@ -4,13 +4,13 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { formatBRLFull, formatDayMonth } from "@/lib/domain/format";
 import type { Metrics } from "@/lib/rpc/schemas";
 
-const INK = "#B3B5D6";
-const GRID = "#23236A";
-const SERIES = "#9A9CF5";
+const INK = "#C3C5E6";
+const GRID = "#2A2A8C";
+const SERIES = "#A9ABFF";
 const WEEKDAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 const tooltipStyle = {
-  contentStyle: { background: "#131358", border: "1px solid #34347E", borderRadius: 12, color: "#F4F5FB", fontSize: 14 },
+  contentStyle: { background: "#151578", border: "1px solid #3C3CA0", borderRadius: 12, color: "#F4F5FB", fontSize: 14 },
   labelStyle: { color: "#F4F5FB", fontWeight: 600 },
   itemStyle: { color: "#F4F5FB" },
   cursor: { fill: "rgba(255,255,255,0.05)" },
@@ -96,7 +96,7 @@ export default function Charts({ metrics, showComparison }: { metrics: Metrics; 
                         key={h}
                         title={`${WEEKDAYS[wd]} ${h}h: ${c} agendamento(s)`}
                         className="h-8 rounded text-center tabular-nums"
-                        style={{ background: c === 0 ? "#131358" : `rgba(154,156,245,${0.2 + 0.8 * (c / max)})`, color: c / max > 0.55 ? "#05053F" : "#F4F5FB" }}
+                        style={{ background: c === 0 ? "#151578" : `rgba(169,171,255,${0.2 + 0.8 * (c / max)})`, color: c / max > 0.55 ? "#04045C" : "#F4F5FB" }}
                       >
                         {c || ""}
                       </td>

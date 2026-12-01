@@ -246,7 +246,7 @@ export function IdentifyForm({
           placeholder={pt.step.namePlaceholder}
           autoComplete="given-name"
           autoCapitalize="words"
-          className="h-14 w-full rounded-[var(--radius)] border border-border-strong bg-surface px-4 text-[19px] outline-none placeholder:text-[#7c7fa8] focus:border-text"
+          className="h-14 w-full rounded-[var(--radius)] border border-border-strong bg-surface px-4 text-[19px] outline-none placeholder:text-[#8f92c4] focus:border-text"
         />
       </div>
       <div className="flex flex-col gap-1">

@@ -17,7 +17,7 @@ export function Share() {
     const l = `${window.location.origin}/${slug}`;
     setLink(l);
     void import("qrcode").then(async (QR) => {
-      setQr(await QR.toDataURL(l, { width: 480, margin: 1, color: { dark: "#05053F", light: "#FFFFFF" } }));
+      setQr(await QR.toDataURL(l, { width: 480, margin: 1, color: { dark: "#04045C", light: "#FFFFFF" } }));
     });
   }, [slug]);
 
@@ -52,7 +52,7 @@ export function Share() {
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#05053F";
+    ctx.fillStyle = "#04045C";
     ctx.fillRect(0, 0, W, H);
     // filete prateado no topo
     const rule = ctx.createLinearGradient(0, 0, W, 0);
@@ -72,14 +72,14 @@ export function Share() {
     ctx.fillText(config.shop.name, W / 2, 860);
     ctx.font = "500 78px system-ui, sans-serif";
     wrap(ctx, pt.launch.qr, W / 2, 1010, W - 260, 96);
-    const qrUrl = await QR.toDataURL(link, { width: 1000, margin: 2, color: { dark: "#05053F", light: "#FFFFFF" } });
+    const qrUrl = await QR.toDataURL(link, { width: 1000, margin: 2, color: { dark: "#04045C", light: "#FFFFFF" } });
     const q = new Image();
     q.src = qrUrl;
     await q.decode();
     ctx.fillStyle = "#FFFFFF";
     roundRect(ctx, (W - 1060) / 2, 1240, 1060, 1060, 48);
     ctx.drawImage(q, (W - 1000) / 2, 1270, 1000, 1000);
-    ctx.fillStyle = "#B3B5D6";
+    ctx.fillStyle = "#C3C5E6";
     ctx.font = "500 54px system-ui, sans-serif";
     ctx.fillText(link.replace(/^https?:\/\//, ""), W / 2, 2400);
     const a = document.createElement("a");

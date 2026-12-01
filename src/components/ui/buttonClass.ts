@@ -15,4 +15,4 @@ const sizes: Record<Size, string> = {
 };
 
 export const buttonClass = (variant: Variant = "primary", size: Size = "md", full = false) =>
-  `relative inline-flex items-center justify-center gap-2 rounded-[var(--radius)] font-semibold transition-colors duration-150 ease-out select-none disabled:opacity-50 disabled:cursor-not-allowed ${variants[variant]} ${sizes[size]} ${full ? "w-full" : ""}`;
+  `relative inline-flex items-center justify-center gap-2 rounded-[var(--radius)] font-semibold transition-colors duration-150 ease-out select-none disabled:cursor-not-allowed disabled:border disabled:border-border-strong disabled:bg-transparent disabled:text-muted disabled:brightness-100 ${variants[variant]} ${sizes[size]} ${full ? "w-full" : ""}`;

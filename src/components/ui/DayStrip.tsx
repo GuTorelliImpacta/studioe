@@ -12,7 +12,7 @@ export function DayStrip({ days, selected, onSelect }: { days: DayPill[]; select
     el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   }, [selected]);
   return (
-    <div ref={ref} role="radiogroup" aria-label={pt.step.dayTitle} className="no-scrollbar -mx-4 flex snap-x gap-2 overflow-x-auto px-4 py-1">
+    <div ref={ref} role="radiogroup" aria-label={pt.step.dayTitle} className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 py-1">
       {days.map((d) => {
         const sel = d.day === selected;
         return (
@@ -30,7 +30,7 @@ export function DayStrip({ days, selected, onSelect }: { days: DayPill[]; select
             }`}
           >
             <span className="text-[14px] font-medium">{relativeDayLabel(d.day)}</span>
-            <span className="font-display text-[24px] font-bold leading-tight">{dayNumber(d.day)}</span>
+            <span className="text-[24px] font-semibold leading-tight tabular-nums">{dayNumber(d.day)}</span>
             <span className="text-[12px]">{d.available ? " " : pt.step.full}</span>
           </button>
         );

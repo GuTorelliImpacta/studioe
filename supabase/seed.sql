@@ -1,9 +1,9 @@
--- Seed da Estudio É (idempotente)
+-- Seed do Estúdio É (idempotente)
 insert into public.barbershops (slug, name, whatsapp, address_line, maps_query, instagram_url, logo_url)
-values ('estudio-e', 'Estudio É', '5511988462655',
+values ('estudio-e', 'Estúdio É', '5511988462655',
         'Avenida Parada Pinto, 2388, Cachoeirinha, São Paulo/SP, 02611-000',
         'Avenida Parada Pinto, 2388, Cachoeirinha, São Paulo/SP, 02611-000',
-        'https://instagram.com/alvaron_barber2', '/brand/logo-estudio-e.svg')
+        'https://instagram.com/alvaron_barber2', '/brand/logo-estudio-e.png')
 on conflict (slug) do update set
   name = excluded.name, whatsapp = excluded.whatsapp, address_line = excluded.address_line,
   maps_query = excluded.maps_query, instagram_url = excluded.instagram_url, logo_url = excluded.logo_url;
@@ -11,7 +11,7 @@ on conflict (slug) do update set
 insert into public.barbers (barbershop_id, name, color, display_order)
 select s.id, b.name, b.color, b.ord
 from public.barbershops s
-cross join (values ('Mauri', '#4C74C0', 1), ('Álvaro', '#D9534F', 2)) as b(name, color, ord)
+cross join (values ('Mauri', '#9A9CF5', 1), ('Álvaro', '#E6C07B', 2)) as b(name, color, ord)
 where s.slug = 'estudio-e'
 on conflict (barbershop_id, name) do update set color = excluded.color, display_order = excluded.display_order;
 

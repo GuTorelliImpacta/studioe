@@ -69,7 +69,7 @@ describe("mensagens de WhatsApp", () => {
   });
   it("lembrete", () => {
     expect(msg.reminder({ nome: "João", dia: "amanhã", hora: "15:00", barbeiro: "Mauri", link: "https://x/estudio-e" })).toBe(
-      "Fala, João! Passando pra lembrar do seu horário amanhã às 15:00 com o Mauri aqui no Estudio É 💈 Se precisar desmarcar: https://x/estudio-e",
+      "Fala, João! Passando pra lembrar do seu horário amanhã às 15:00 com o Mauri aqui no Estúdio É 💈 Se precisar desmarcar: https://x/estudio-e",
     );
   });
   it("desmarcar em cima da hora", () => {

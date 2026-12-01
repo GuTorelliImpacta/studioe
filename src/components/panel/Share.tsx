@@ -54,19 +54,14 @@ export function Share() {
     const ctx = canvas.getContext("2d")!;
     ctx.fillStyle = "#05053F";
     ctx.fillRect(0, 0, W, H);
-    // faixa do poste
-    for (let x = -H; x < W + H; x += 160) {
-      [["#C8CADF", 0], ["#04045C", 40], ["#F4F5FB", 80], ["#04045C", 120]].forEach(([c, o]) => {
-        ctx.fillStyle = c as string;
-        ctx.beginPath();
-        const x0 = x + (o as number);
-        ctx.moveTo(x0, 0);
-        ctx.lineTo(x0 + 40, 0);
-        ctx.lineTo(x0 + 40 - 40, 40);
-        ctx.lineTo(x0 - 40, 40);
-        ctx.fill();
-      });
-    }
+    // filete prateado no topo
+    const rule = ctx.createLinearGradient(0, 0, W, 0);
+    rule.addColorStop(0, "rgba(200,202,223,0)");
+    rule.addColorStop(0.25, "#C8CADF");
+    rule.addColorStop(0.75, "#C8CADF");
+    rule.addColorStop(1, "rgba(200,202,223,0)");
+    ctx.fillStyle = rule;
+    ctx.fillRect(0, 60, W, 4);
     const logo = new Image();
     logo.src = "/brand/logo-estudio-e.png";
     await logo.decode();

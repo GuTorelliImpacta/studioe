@@ -1,7 +1,7 @@
 /** Todos os textos da interface. Variáveis entre {chaves} são trocadas por t(). */
 export const pt = {
   home: {
-    greetingNew: "Agende seu horário no Estudio É",
+    greetingNew: "Agende seu horário no Estúdio É",
     greetingKnown: "Fala, {nome}! 👊",
     ctaBook: "Agendar horário",
     ctaMyBookings: "Meus horários",
@@ -51,7 +51,7 @@ export const pt = {
     codeLocked: "Muitas tentativas com o código. Pede um novo pra barbearia.",
     forgotPin: "Esqueci minha senha",
     forgotPinBody: "Sem problema! Chama a barbearia no WhatsApp que a gente libera uma nova.",
-    consent: "Autorizo o Estudio É a falar comigo pelo WhatsApp sobre meus horários.",
+    consent: "Autorizo o Estúdio É a falar comigo pelo WhatsApp sobre meus horários.",
     consentRequired: "Marque a autorização pra continuar.",
     confirmTitle: "Confere aí",
     confirmCta: "Confirmar agendamento",
@@ -104,7 +104,7 @@ export const pt = {
     cancelled_by_shop: "Desmarcado pela barbearia",
   },
   panel: {
-    loginTitle: "Painel do Estudio É",
+    loginTitle: "Painel do Estúdio É",
     email: "E-mail",
     password: "Senha",
     login: "Entrar",
@@ -140,8 +140,8 @@ export const pt = {
   },
   launch: {
     clients:
-      "Fala! Agora o Estudio É tem agendamento online 💈 Você escolhe o barbeiro, o dia e o horário em menos de 1 minuto, direto pelo celular, sem precisar esperar resposta no WhatsApp. Agenda aqui: {link}",
-    status: "Novidade no Estudio É! Agora é só clicar no link, escolher o horário e pronto ✂️ Agende: {link}",
+      "Fala! Agora o Estúdio É tem agendamento online 💈 Você escolhe o barbeiro, o dia e o horário em menos de 1 minuto, direto pelo celular, sem precisar esperar resposta no WhatsApp. Agenda aqui: {link}",
+    status: "Novidade no Estúdio É! Agora é só clicar no link, escolher o horário e pronto ✂️ Agende: {link}",
     qr: "Aponte a câmera e agende seu próximo corte",
   },
 } as const;

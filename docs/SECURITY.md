@@ -1,4 +1,4 @@
-# Segurança — Agendamento Estudio É
+# Segurança — Agendamento Estúdio É
 
 Auditoria feita em 30/11/2026. Este documento lista **o que protegemos, contra quê e como**, e o que ainda depende de ação manual.
 

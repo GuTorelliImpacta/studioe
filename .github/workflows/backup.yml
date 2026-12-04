@@ -7,7 +7,7 @@ jobs:
   dump:
     runs-on: ubuntu-latest
     steps:
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@v3
         with: { version: latest }
       - name: Dump do schema e dos dados
         env:

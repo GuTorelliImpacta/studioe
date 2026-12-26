@@ -26,9 +26,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             key={i.id}
             className={`animate-in pointer-events-auto w-full max-w-md rounded-[var(--radius)] border px-4 py-3 text-[15px] font-medium shadow-lg shadow-black/40 ${
               i.tone === "error"
-                ? "border-danger/50 bg-[#2a1314] text-text"
+                ? "border-danger/50 bg-[#2a0f35] text-text"
                 : i.tone === "success"
-                  ? "border-success/50 bg-[#10241a] text-text"
+                  ? "border-success/50 bg-[#0a2a36] text-text"
                   : "border-border-strong bg-surface-2 text-text"
             }`}
           >

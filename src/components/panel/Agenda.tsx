@@ -329,15 +329,19 @@ function AgendaCell({ item, color, flash, onClick, hour }: { item: AgendaItem | 
       className={`${base} bg-surface-2 ${noShow ? "border-2 border-danger" : "border-l-4"}`}
       style={noShow ? undefined : { borderLeftColor: color }}
     >
-      <span className="flex items-center gap-1.5 truncate text-[15px] font-semibold">
-        {noShow && <UserX className="size-4 shrink-0 text-danger" aria-label={pt.panel.noShow} />}
-        <span className="truncate">{item.client?.name}</span>
+      {/* nome em até 2 linhas; o horário já aparece na coluna da esquerda, então não repete aqui */}
+      <span className="flex items-start gap-1.5 text-[15px] font-semibold leading-[1.2]">
+        {noShow && <UserX className="mt-0.5 size-4 shrink-0 text-danger" aria-label={pt.panel.noShow} />}
+        <span className="line-clamp-2 break-words">{item.client?.name}</span>
+      </span>
+      <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[13px] text-muted">
+        <span className="truncate">
+          {item.service?.short_name}
+          {noShow ? ` · ${pt.panel.noShow}` : ""}
+        </span>
         {item.visit_number === 1 && <span className="shrink-0 rounded-full bg-pole-blue px-1.5 text-[11px] font-semibold text-text">novo</span>}
       </span>
-      <span className="truncate text-[13px] text-muted">
-        {item.service?.short_name} · {formatTime(item.starts_at)}
-        {noShow ? ` · ${pt.panel.noShow}` : ""}
-      </span>
+      <span className="sr-only">{formatTime(item.starts_at)}</span>
     </button>
   );
 }

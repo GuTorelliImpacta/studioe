@@ -9,7 +9,7 @@ export function ActivationCode({ name, phone, code, days }: { name: string; phon
   const { slug } = usePanel();
   const link = typeof window !== "undefined" ? `${window.location.origin}/${slug}/meus-horarios` : `/${slug}/meus-horarios`;
   return (
-    <div className="flex flex-col gap-3 rounded-[var(--radius)] border border-success/50 bg-[#10241a] p-4" role="status">
+    <div className="flex flex-col gap-3 rounded-[var(--radius)] border border-success/50 bg-[#0a2a36] p-4" role="status">
       <p className="flex items-center gap-2 font-semibold">
         <ShieldCheck className="size-5 text-success" aria-hidden="true" /> Código para {name} criar a senha
       </p>

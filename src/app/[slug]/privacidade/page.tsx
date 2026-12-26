@@ -37,7 +37,7 @@ export default async function PrivacidadePage({ params }: { params: Promise<{ sl
         <section className="flex flex-col gap-3">
           <h2 className="text-[22px]">Como pedir a exclusão</h2>
           <p className="text-muted">É só chamar a barbearia no WhatsApp e pedir. Apagamos seu nome e telefone; os horários antigos ficam só como número nas estatísticas, sem identificar você.</p>
-          <LinkButton variant="whatsapp" href={waLink(shop.whatsapp, "Oi! Quero pedir a exclusão dos meus dados do agendamento do Estudio É.")} target="_blank" rel="noopener noreferrer">
+          <LinkButton variant="whatsapp" href={waLink(shop.whatsapp, "Oi! Quero pedir a exclusão dos meus dados do agendamento do Estúdio É.")} target="_blank" rel="noopener noreferrer">
             Pedir exclusão
           </LinkButton>
         </section>

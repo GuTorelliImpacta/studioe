@@ -1,4 +1,4 @@
-# Guia de configuração — Agendamento Estudio É
+# Guia de configuração — Agendamento Estúdio É
 
 Este guia é para quem **nunca configurou** Supabase ou Vercel. Cada passo diz **o que é**, **onde clicar**, **como saber que deu certo** e **o que fazer se der errado**.
 

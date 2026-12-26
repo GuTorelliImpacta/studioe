@@ -12,7 +12,7 @@ export function DayStrip({ days, selected, onSelect }: { days: DayPill[]; select
     el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   }, [selected]);
   return (
-    <div ref={ref} role="radiogroup" aria-label={pt.step.dayTitle} className="no-scrollbar -mx-4 flex snap-x gap-2 overflow-x-auto px-4 py-1">
+    <div ref={ref} role="radiogroup" aria-label={pt.step.dayTitle} className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 py-1">
       {days.map((d) => {
         const sel = d.day === selected;
         return (
@@ -26,11 +26,11 @@ export function DayStrip({ days, selected, onSelect }: { days: DayPill[]; select
             onClick={() => onSelect(d.day)}
             aria-label={`${relativeDayLabel(d.day)} ${dayNumber(d.day)}${d.available ? "" : `, ${pt.step.full}`}`}
             className={`flex h-[84px] w-[68px] shrink-0 snap-start flex-col items-center justify-center rounded-[var(--radius)] border-2 transition-colors duration-150 ${
-              sel ? "border-text bg-text text-primary-fg" : d.available ? "border-border bg-surface hover:border-border-strong" : "border-border bg-transparent text-[#7d776f]"
+              sel ? "border-text bg-text text-primary-fg" : d.available ? "border-border bg-surface hover:border-border-strong" : "border-border bg-transparent text-[#8f92c4]"
             }`}
           >
             <span className="text-[14px] font-medium">{relativeDayLabel(d.day)}</span>
-            <span className="font-display text-[24px] font-bold leading-tight">{dayNumber(d.day)}</span>
+            <span className="text-[24px] font-semibold leading-tight tabular-nums">{dayNumber(d.day)}</span>
             <span className="text-[12px]">{d.available ? " " : pt.step.full}</span>
           </button>
         );

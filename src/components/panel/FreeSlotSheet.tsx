@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { PhoneInput } from "@/components/ui/PhoneInput";
 import { useToast } from "@/components/ui/Toast";
 import { usePanel } from "./PanelContext";
+import { EMPTY_CHOICE, formatDuration, ITEM_LABEL, ITEMS, serviceCodeFromChoice, toggleItem, type ServiceChoice } from "@/lib/domain/services";
 import { ActivationCode } from "./ActivationCode";
 
 type Cell = { barberId: string; date: string; hour: string };
@@ -28,7 +29,7 @@ export function FreeSlotSheet({ cell, onClose, onChanged }: { cell: Cell | null;
   const [picked, setPicked] = useState<ClientRow | null>(null);
   const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
-  const [service, setService] = useState("corte");
+  const [choice, setChoice] = useState<ServiceChoice>({ ...EMPTY_CHOICE, corte: true });
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -40,7 +41,7 @@ export function FreeSlotSheet({ cell, onClose, onChanged }: { cell: Cell | null;
     setPicked(null);
     setPhone("");
     setName("");
-    setService("corte");
+    setChoice({ ...EMPTY_CHOICE, corte: true });
     setNote("");
   }, [cell]);
 
@@ -59,6 +60,9 @@ export function FreeSlotSheet({ cell, onClose, onChanged }: { cell: Cell | null;
     return () => clearTimeout(h);
   }, [query, mode, supabase, slug]);
 
+  const chosenCode = serviceCodeFromChoice(choice);
+  const chosen = config.services.find((s) => s.code === chosenCode) ?? null;
+
   if (!cell) return null;
   const barber = config.barbers.find((b) => b.id === cell.barberId);
   const slotStart = localToIso(cell.date, cell.hour);
@@ -73,7 +77,7 @@ export function FreeSlotSheet({ cell, onClose, onChanged }: { cell: Cell | null;
     }
     setBusy(true);
     try {
-      const r = await adminCreateAppointment(supabase, { slug, phone: p, name: n.trim(), service, barberId: cell!.barberId, slotStart });
+      const r = await adminCreateAppointment(supabase, { slug, phone: p, name: n.trim(), service: chosen!.code, barberId: cell!.barberId, slotStart });
       toast(`Encaixado: ${r.client_name} às ${cell!.hour}`, "success");
       await onChanged();
       if (r.activation_code) {
@@ -161,20 +165,23 @@ export function FreeSlotSheet({ cell, onClose, onChanged }: { cell: Cell | null;
           <fieldset className="flex flex-col gap-2">
             <legend className="mb-2 font-medium">Serviço</legend>
             <div className="flex flex-wrap gap-2">
-              {config.services.map((s) => (
+              {ITEMS.filter((i) => i !== "risquinho" || choice.corte).map((i) => (
                 <button
-                  key={s.code}
+                  key={i}
                   type="button"
-                  aria-pressed={service === s.code}
-                  onClick={() => setService(s.code)}
-                  className={`min-h-11 rounded-full border px-3 text-[14px] ${service === s.code ? "border-text bg-text text-primary-fg" : "border-border-strong"}`}
+                  aria-pressed={choice[i]}
+                  onClick={() => setChoice((c) => toggleItem(c, i, !c[i]))}
+                  className={`min-h-11 rounded-full border px-3 text-[14px] ${choice[i] ? "border-text bg-text text-primary-fg" : "border-border-strong"}`}
                 >
-                  {s.short_name} · {formatBRL(s.price_cents)}
+                  {ITEM_LABEL[i]}
                 </button>
               ))}
             </div>
+            <p className="text-[14px] text-muted" aria-live="polite">
+              {chosen ? `${chosen.name} · ${formatBRL(chosen.price_cents)} · ${formatDuration(chosen.duration_minutes)}` : "Escolha ao menos um serviço."}
+            </p>
           </fieldset>
-          <Button full loading={busy} onClick={() => void fit()}>Encaixar</Button>
+          <Button full loading={busy} disabled={!chosen} onClick={() => void fit()}>Encaixar</Button>
         </div>
       )}
 

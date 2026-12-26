@@ -1,33 +1,75 @@
-export type ServiceCode = "corte" | "corte_barba" | "corte_sobrancelha" | "completo" | "barba";
+/**
+ * Itens que o cliente combina. O código do pacote junta os itens escolhidos,
+ * nesta ordem, com "_" (ex.: corte_barba_risquinho) — igual à migration 16.
+ * Regra: risquinho só existe junto com corte.
+ */
+export const ITEMS = ["corte", "barba", "sobrancelha", "pezinho", "risquinho"] as const;
+export type Item = (typeof ITEMS)[number];
 
-export type ServiceChoice = { base: "corte" | "barba"; beard: boolean; brow: boolean };
+export const ITEM_LABEL: Record<Item, string> = {
+  corte: "Corte",
+  barba: "Barba",
+  sobrancelha: "Sobrancelha",
+  pezinho: "Pezinho",
+  risquinho: "Risquinho",
+};
 
-/** Monta o pacote a partir das escolhas. Sobrancelha só existe com corte. */
-export function serviceCodeFromChoice(c: ServiceChoice): ServiceCode {
-  if (c.base === "barba") return "barba";
-  if (c.beard && c.brow) return "completo";
-  if (c.beard) return "corte_barba";
-  if (c.brow) return "corte_sobrancelha";
-  return "corte";
+export type ServiceChoice = Record<Item, boolean>;
+
+export const EMPTY_CHOICE: ServiceChoice = { corte: false, barba: false, sobrancelha: false, pezinho: false, risquinho: false };
+
+/** Liga/desliga um item respeitando a regra do risquinho. */
+export function toggleItem(c: ServiceChoice, item: Item, on: boolean): ServiceChoice {
+  const next = { ...c, [item]: on };
+  if (item === "corte" && !on) next.risquinho = false;
+  if (item === "risquinho" && on && !next.corte) return c;
+  return next;
+}
+
+export function isValidChoice(c: ServiceChoice): boolean {
+  return ITEMS.some((i) => c[i]) && (!c.risquinho || c.corte);
+}
+
+/** Código do pacote, ou null se a escolha for inválida. */
+export function serviceCodeFromChoice(c: ServiceChoice): string | null {
+  if (!isValidChoice(c)) return null;
+  return ITEMS.filter((i) => c[i]).join("_");
 }
 
 export function choiceFromServiceCode(code: string | null | undefined): ServiceChoice | null {
-  switch (code) {
-    case "corte":
-      return { base: "corte", beard: false, brow: false };
-    case "corte_barba":
-      return { base: "corte", beard: true, brow: false };
-    case "corte_sobrancelha":
-      return { base: "corte", beard: false, brow: true };
-    case "completo":
-      return { base: "corte", beard: true, brow: true };
-    case "barba":
-      return { base: "barba", beard: false, brow: false };
-    default:
-      return null;
-  }
+  if (!code) return null;
+  const parts = code.split("_");
+  if (parts.some((p) => !(ITEMS as readonly string[]).includes(p))) return null;
+  const c = { ...EMPTY_CHOICE };
+  for (const p of parts) c[p as Item] = true;
+  // só aceita o código na forma canônica
+  return serviceCodeFromChoice(c) === code ? c : null;
 }
 
-export function isServiceCode(v: unknown): v is ServiceCode {
+export function isServiceCode(v: unknown): v is string {
   return choiceFromServiceCode(typeof v === "string" ? v : null) !== null;
+}
+
+/** "1h30" / "1h" */
+export function formatDuration(min: number): string {
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return m ? `${h}h${String(m).padStart(2, "0")}` : `${h}h`;
+}
+
+/** Preço de cada item avulso a partir dos pacotes (risquinho = corte+risquinho − corte). */
+export function itemPrices(services: { code: string; price_cents: number }[]): Partial<Record<Item, number>> {
+  const by = new Map(services.map((s) => [s.code, s.price_cents]));
+  const out: Partial<Record<Item, number>> = {};
+  for (const i of ITEMS) {
+    if (i === "risquinho") {
+      const a = by.get("corte_risquinho");
+      const b = by.get("corte");
+      if (a !== undefined && b !== undefined) out.risquinho = a - b;
+    } else {
+      const p = by.get(i);
+      if (p !== undefined) out[i] = p;
+    }
+  }
+  return out;
 }

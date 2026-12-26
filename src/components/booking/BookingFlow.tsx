@@ -6,7 +6,7 @@ import { CalendarPlus, Navigation, Users } from "lucide-react";
 import { pt, t } from "@/content/pt-BR";
 import { msg, waLink } from "@/content/whatsapp";
 import { addDays, formatBRL, formatDayMonth, longDateLabel, localToIso, relativeDayLabel, todayLocal, weekdayLong, weekdayOf } from "@/lib/domain/format";
-import { choiceFromServiceCode, isServiceCode, serviceCodeFromChoice, type ServiceChoice } from "@/lib/domain/services";
+import { choiceFromServiceCode, EMPTY_CHOICE, formatDuration, isServiceCode, ITEM_LABEL, itemPrices, serviceCodeFromChoice, toggleItem, type Item, type ServiceChoice } from "@/lib/domain/services";
 import { getBrowserClient } from "@/lib/supabase/browser";
 import { bookAppointment, getAvailableDays, getAvailableSlots } from "@/lib/rpc";
 import { errorText, toDomainError } from "@/lib/rpc/errors";
@@ -87,51 +87,42 @@ export function BookingFlow({ slug, config, initialProfile }: { slug: string; co
   const barberById = (id: string | null | undefined) => barbers.find((b) => b.id === id) ?? null;
 
   /* ---------- Passo 1: serviço ---------- */
-  const [choice, setChoice] = useState<ServiceChoice | null>(() => choiceFromServiceCode(servico));
-  const priceOf = (code: string) => services.find((s) => s.code === code)?.price_cents ?? 0;
-  const cutPrice = priceOf("corte");
-  const total = choice ? priceOf(serviceCodeFromChoice(choice)) : 0;
+  const [choice, setChoice] = useState<ServiceChoice>(() => choiceFromServiceCode(servico) ?? EMPTY_CHOICE);
+  const prices = itemPrices(services);
+  const chosenCode = serviceCodeFromChoice(choice);
+  const chosen = chosenCode ? (services.find((s) => s.code === chosenCode) ?? null) : null;
 
   if (step === "1") {
+    const row = (item: Item, indent = false) =>
+      prices[item] === undefined ? null : (
+        <div key={item} className={indent ? "animate-in pl-4" : undefined}>
+          <ToggleRow
+            label={item === "risquinho" ? `+ ${ITEM_LABEL[item]}` : ITEM_LABEL[item]}
+            price={formatBRL(prices[item]!)}
+            checked={choice[item]}
+            onChange={(v) => setChoice((c) => toggleItem(c, item, v))}
+          />
+        </div>
+      );
     return (
       <div className="animate-in">
         <StepHeader step={1} title={pt.step.serviceTitle} onBack={back} />
-        <div role="radiogroup" aria-label={pt.step.serviceTitle} className="mt-2 flex flex-col gap-3">
-          <ChoiceCard
-            selected={choice?.base === "corte"}
-            onSelect={() => setChoice((c) => (c?.base === "corte" ? c : { base: "corte", beard: false, brow: false }))}
-            title={pt.step.cut}
-            subtitle={formatBRL(cutPrice)}
-          />
-          {choice?.base === "corte" && (
-            <div className="animate-in flex flex-col gap-3 pl-3">
-              <ToggleRow
-                label={pt.step.addBeard}
-                price={formatBRL(priceOf("corte_barba") - cutPrice)}
-                checked={choice.beard}
-                onChange={(v) => setChoice({ ...choice, beard: v })}
-              />
-              <ToggleRow
-                label={pt.step.addBrow}
-                price={formatBRL(priceOf("corte_sobrancelha") - cutPrice)}
-                checked={choice.brow}
-                onChange={(v) => setChoice({ ...choice, brow: v })}
-              />
-            </div>
-          )}
-          <ChoiceCard
-            selected={choice?.base === "barba"}
-            onSelect={() => setChoice({ base: "barba", beard: false, brow: false })}
-            title={pt.step.beardOnly}
-            subtitle={formatBRL(priceOf("barba"))}
-          />
+        <p className="-mt-1 mb-3 text-muted">{pt.step.serviceHint}</p>
+        <div role="group" aria-label={pt.step.serviceTitle} className="mt-2 flex flex-col gap-3">
+          {row("corte")}
+          {choice.corte && row("risquinho", true)}
+          {row("barba")}
+          {row("sobrancelha")}
+          {row("pezinho")}
         </div>
         <StickyFooter>
           <div className="mb-2 flex items-baseline justify-between">
-            <span className="text-muted">Total</span>
-            <span className="text-[24px] font-semibold tabular-nums" aria-live="polite">{choice ? formatBRL(total) : "—"}</span>
+            <span className="text-muted">
+              Total{chosen ? ` · ${formatDuration(chosen.duration_minutes)}` : ""}
+            </span>
+            <span className="text-[24px] font-semibold tabular-nums" aria-live="polite">{chosen ? formatBRL(chosen.price_cents) : "—"}</span>
           </div>
-          <Button full disabled={!choice} onClick={() => choice && go({ servico: serviceCodeFromChoice(choice), passo: "2" })}>
+          <Button full disabled={!chosen} onClick={() => chosen && go({ servico: chosen.code, passo: "2" })}>
             {pt.step.continue}
           </Button>
         </StickyFooter>

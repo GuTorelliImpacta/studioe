@@ -14,13 +14,14 @@ export type DomainErrorCode =
   | "invalid_name"
   | "consent_required"
   | "forbidden"
+  | "outside_working_hours"
   | "anonymous_disabled"
   | "offline"
   | "unknown";
 
 const KNOWN: DomainErrorCode[] = [
   "slot_unavailable", "not_identified", "no_session", "max_bookings", "invalid_phone", "phone_exists",
-  "invalid_pin", "trivial_pin", "block_conflict", "rate_limited", "invalid_name", "consent_required", "forbidden",
+  "invalid_pin", "trivial_pin", "block_conflict", "rate_limited", "invalid_name", "consent_required", "forbidden", "outside_working_hours",
 ];
 
 export class DomainError extends Error {
@@ -73,6 +74,8 @@ export function errorText(err: unknown): string {
       return pt.error.invalidName;
     case "consent_required":
       return pt.step.consentRequired;
+    case "outside_working_hours":
+      return "Esse serviço não cabe nesse horário (passa do fim do expediente).";
     case "anonymous_disabled":
       return pt.error.anonymousDisabled;
     case "offline":

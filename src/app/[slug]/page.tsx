@@ -7,6 +7,7 @@ import { getServerProfile } from "@/lib/profile-server";
 import { pt, t } from "@/content/pt-BR";
 import { msg, waLink } from "@/content/whatsapp";
 import { formatBRL } from "@/lib/domain/format";
+import { ITEM_LABEL, ITEMS, itemPrices } from "@/lib/domain/services";
 import { formatPhone } from "@/lib/domain/phone";
 import { LinkButton } from "@/components/ui/Button";
 import { buttonClass } from "@/components/ui/buttonClass";
@@ -40,6 +41,8 @@ export default async function HomePage({ params }: Props) {
   const { shop, services } = cfg;
   const mapsQuery = shop.maps_query ?? shop.address_line ?? shop.name;
   const next = profile?.upcoming[0];
+  const prices = itemPrices(services);
+  const allPrices = services.map((s) => s.price_cents / 100);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -48,7 +51,7 @@ export default async function HomePage({ params }: Props) {
     url: `${env.NEXT_PUBLIC_SITE_URL}/${slug}`,
     image: `${env.NEXT_PUBLIC_SITE_URL}/brand/logo-estudio-e.png`,
     telephone: `+${shop.whatsapp}`,
-    priceRange: "R$ 20–80",
+    priceRange: `R$ ${Math.min(...allPrices)}–${Math.max(...allPrices)}`,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Avenida Parada Pinto, 2388",
@@ -83,13 +86,17 @@ export default async function HomePage({ params }: Props) {
         <section aria-labelledby="servicos" className="flex flex-col gap-3">
           <h2 id="servicos" className="text-[22px]">{pt.home.servicesTitle}</h2>
           <ul className="divide-y divide-border overflow-hidden rounded-[var(--radius)] border border-border bg-surface">
-            {services.map((s) => (
-              <li key={s.code} className="flex items-center justify-between gap-3 px-4 py-3.5">
-                <span>{s.name}</span>
-                <span className="font-semibold tabular-nums">{formatBRL(s.price_cents)}</span>
+            {ITEMS.filter((i) => prices[i] !== undefined).map((i) => (
+              <li key={i} className="flex items-center justify-between gap-3 px-4 py-3.5">
+                <span>
+                  {ITEM_LABEL[i]}
+                  {i === "risquinho" && <span className="text-[15px] text-muted"> ({pt.home.lineOnlyWithCut})</span>}
+                </span>
+                <span className="font-semibold tabular-nums">{formatBRL(prices[i]!)}</span>
               </li>
             ))}
           </ul>
+          <p className="text-[15px] text-muted">{pt.home.cutBeardDuration}</p>
         </section>
 
         <section aria-labelledby="onde" className="flex flex-col gap-3">

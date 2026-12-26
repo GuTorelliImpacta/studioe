@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { formatPhone, isValidMobile, maskPhone, normalizePhone } from "@/lib/domain/phone";
-import { choiceFromServiceCode, serviceCodeFromChoice } from "@/lib/domain/services";
+import { choiceFromServiceCode, formatDuration, ITEMS, itemPrices, serviceCodeFromChoice, toggleItem, type ServiceChoice } from "@/lib/domain/services";
 import { addDays, formatBRL, formatBRLFull, formatTime, localToIso, toLocalDate, weekdayOf } from "@/lib/domain/format";
 import { msg, waLink } from "@/content/whatsapp";
 import { errorText, toDomainError } from "@/lib/rpc/errors";
@@ -27,20 +27,38 @@ describe("telefone", () => {
 });
 
 describe("serviços", () => {
-  it("monta o pacote a partir das escolhas", () => {
-    expect(serviceCodeFromChoice({ base: "corte", beard: false, brow: false })).toBe("corte");
-    expect(serviceCodeFromChoice({ base: "corte", beard: true, brow: false })).toBe("corte_barba");
-    expect(serviceCodeFromChoice({ base: "corte", beard: false, brow: true })).toBe("corte_sobrancelha");
-    expect(serviceCodeFromChoice({ base: "corte", beard: true, brow: true })).toBe("completo");
+  const c = (items: string[]) => Object.fromEntries(ITEMS.map((i) => [i, items.includes(i)])) as ServiceChoice;
+  it("monta o código do pacote na ordem fixa", () => {
+    expect(serviceCodeFromChoice(c(["corte"]))).toBe("corte");
+    expect(serviceCodeFromChoice(c(["barba", "corte"]))).toBe("corte_barba");
+    expect(serviceCodeFromChoice(c(["pezinho"]))).toBe("pezinho");
+    expect(serviceCodeFromChoice(c(["sobrancelha"]))).toBe("sobrancelha");
+    expect(serviceCodeFromChoice(c(["risquinho", "corte", "pezinho"]))).toBe("corte_pezinho_risquinho");
   });
-  it("barba sozinha ignora sobrancelha (não existe barba + sobrancelha sem corte)", () => {
-    expect(serviceCodeFromChoice({ base: "barba", beard: true, brow: true })).toBe("barba");
+  it("risquinho só com corte; nada marcado é inválido", () => {
+    expect(serviceCodeFromChoice(c(["risquinho"]))).toBeNull();
+    expect(serviceCodeFromChoice(c(["barba", "risquinho"]))).toBeNull();
+    expect(serviceCodeFromChoice(c([]))).toBeNull();
+    expect(toggleItem(c(["barba"]), "risquinho", true).risquinho).toBe(false);
+    const off = toggleItem(c(["corte", "risquinho"]), "corte", false);
+    expect(off.corte || off.risquinho).toBe(false);
   });
-  it("ida e volta", () => {
-    for (const c of ["corte", "corte_barba", "corte_sobrancelha", "completo", "barba"]) {
-      expect(serviceCodeFromChoice(choiceFromServiceCode(c)!)).toBe(c);
+  it("ida e volta e código não canônico", () => {
+    for (const code of ["corte", "barba_pezinho", "corte_barba_sobrancelha_pezinho_risquinho"]) {
+      expect(serviceCodeFromChoice(choiceFromServiceCode(code)!)).toBe(code);
     }
-    expect(choiceFromServiceCode("x")).toBeNull();
+    expect(choiceFromServiceCode("barba_corte")).toBeNull();
+    expect(choiceFromServiceCode("completo")).toBeNull();
+  });
+  it("preço dos itens e duração", () => {
+    const p = itemPrices([
+      { code: "corte", price_cents: 5000 },
+      { code: "corte_risquinho", price_cents: 6000 },
+      { code: "barba", price_cents: 4500 },
+    ]);
+    expect(p).toEqual({ corte: 5000, risquinho: 1000, barba: 4500 });
+    expect(formatDuration(90)).toBe("1h30");
+    expect(formatDuration(60)).toBe("1h");
   });
 });
 
